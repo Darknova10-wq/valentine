@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        }
+
+        h1 {
+            margin-top: 120px;
+            font-size: 38px;
+            color: white;
+            text-align: center;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            position: absolute;
+            transition: 0.2s;
+        }
+
+        #yes {
+            background-color: #ff4d6d;
+            color: white;
+            left: 40%;
+            top: 60%;
+        }
+
+        #no {
+            background-color: #333;
+            color: white;
+            left: 55%;
+            top: 60%;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 60px;
+            transform: scale(0);
+            opacity: 0;
+            transition: all 0.8s ease;
+            z-index: 1;
+        }
+
+        .flower.show {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            font-size: 42px;
+            color: #7a1f3d;
+            opacity: 0;
+            transition: all 1.5s ease;
+            z-index: 10;
+            text-align: center;
+            width: 90%;
+            font-weight: 600;
+            text-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .message.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+    </style>
+</head>
+<body>
+
+<h1 id="question">Will you be my Valentine, Meri Januu...! MERI AND ONLY MERI Jyotirmayee Sahu..? 💕</h1>
+
+<button id="yes">Yes 💖</button>
+<button id="no">No 😈</button>
+
+<div class="message" id="message">
+    Yayyyy, i loveee youuu sooo mucchhh meri jannuuu, i love youu januu,And Happy anniversery my love, Happy 16 months anniversery jannu, More detailed version in Tele, Aur nhi karpaunga code debug and code karne me 15 din lagya..,i love you really jannu.. FROM ARU 💖🥰
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const message = document.getElementById("message");
+    const question = document.getElementById("question");
+
+    let flowerPositions = [];
+    const minDistance = 120;
+
+    // 😈 IMPOSSIBLE TO CLICK NO
+    document.addEventListener("mousemove", (e) => {
+
+        const rect = noBtn.getBoundingClientRect();
+        const btnX = rect.left + rect.width / 2;
+        const btnY = rect.top + rect.height / 2;
+
+        const dx = e.clientX - btnX;
+        const dy = e.clientY - btnY;
+
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const safeDistance = 120;
+
+        if (distance < safeDistance) {
+
+            const maxX = window.innerWidth - rect.width;
+            const maxY = window.innerHeight - rect.height;
+
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+
+            noBtn.style.left = newX + "px";
+            noBtn.style.top = newY + "px";
+        }
+    });
+
+    // YES clicked
+    yesBtn.addEventListener("click", () => {
+
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+        question.style.display = "none";
+
+        createFlowers(18);
+
+        setTimeout(() => {
+            message.classList.add("show");
+        }, 2500);
+    });
+
+    function createFlowers(count) {
+        for (let i = 0; i < count; i++) {
+            setTimeout(() => {
+                createSingleFlower();
+            }, i * 150);
+        }
+    }
+
+    function createSingleFlower() {
+
+        let attempts = 0;
+        let x, y;
+        let valid = false;
+
+        while (!valid && attempts < 200) {
+
+            x = Math.random() * (window.innerWidth - 60);
+            y = Math.random() * (window.innerHeight - 60);
+
+            valid = true;
+
+            for (let pos of flowerPositions) {
+                const dx = pos.x - x;
+                const dy = pos.y - y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < minDistance) {
+                    valid = false;
+                    break;
+                }
+            }
+
+            attempts++;
+        }
+
+        flowerPositions.push({ x, y });
+
+        const flower = document.createElement("div");
+        flower.classList.add("flower");
+        flower.innerText = "🌸";
+
+        flower.style.left = x + "px";
+        flower.style.top = y + "px";
+
+        document.body.appendChild(flower);
+
+        setTimeout(() => {
+            flower.classList.add("show");
+        }, 50);
+    }
+</script>
+
+</body>
+</html>
